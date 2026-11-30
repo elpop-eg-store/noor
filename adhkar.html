@@ -55,7 +55,7 @@ footer{margin:36px 0 40px;padding:20px 0;border-top:1px solid var(--line);text-a
 .z .tx{font-family:'Amiri',serif;font-size:23px;line-height:2.1}
 .z .src{color:var(--mut);font-size:13px;margin-top:4px}
 .z .ft{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px}
-.cnt{font-size:22px;font-weight:700;min-width:96px;font-variant-numeric:tabular-nums;direction:ltr;text-align:center}
+.cnt{font-size:22px;font-weight:700;min-width:96px;text-align:center}
 .tap{flex:1;padding:14px;font-size:18px}
 .sur{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;cursor:pointer}
 .sur .n{width:38px;height:38px;border-radius:50%;background:var(--bg2);border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold2);font-size:14px;flex:none}
@@ -117,7 +117,7 @@ function render(){
   if(tab==='s'){const n=st.c.s||0;list.innerHTML=`<div class="z" style="text-align:center"><div class="cnt" style="font-size:64px;color:var(--gold)">${AR(n)}</div><div class="ft"><button class="tap gold" id="tp" style="padding:40px;font-size:24px">سبّح</button></div><div class="ft"><button id="rs">تصفير</button></div><div class="src">سُبْحَانَ اللَّهِ · الْحَمْدُ لِلَّهِ · اللَّهُ أَكْبَرُ</div></div>`;
     document.getElementById('tp').onclick=()=>{st.c.s=(st.c.s||0)+1;save();if(navigator.vibrate)navigator.vibrate(15);render()};
     document.getElementById('rs').onclick=()=>{st.c.s=0;save();render()};return}
-  list.innerHTML=DATA[tab].map((z,i)=>{const k=tab+i,n=st.c[k]||0,d=n>=z[1];return `<div class="z${d?' done':''}"><div class="tx">${z[0]}</div><div class="src">${z[2]}</div><div class="ft"><button class="tap gold" data-k="${k}" data-m="${z[1]}">${d?'✓ تم':'اضغط للعدّ'}</button><div class="cnt">${AR(n)} / ${AR(z[1])}</div></div></div>`}).join('');
+  list.innerHTML=DATA[tab].map((z,i)=>{const k=tab+i,n=st.c[k]||0,d=n>=z[1];return `<div class="z${d?' done':''}"><div class="tx">${z[0]}</div><div class="src">${z[2]}</div><div class="ft"><button class="tap gold" data-k="${k}" data-m="${z[1]}">${d?'✓ تم':'اضغط للعدّ'}</button><div class="cnt">${AR(n)} من ${AR(z[1])}</div></div></div>`}).join('');
   list.querySelectorAll('.tap').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if((st.c[k]||0)<+b.dataset.m){st.c[k]=(st.c[k]||0)+1;save();if(navigator.vibrate)navigator.vibrate(15);const y=scrollY;render();scrollTo(0,y)}});
 }
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.k;render()});
